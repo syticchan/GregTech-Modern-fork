@@ -1600,6 +1600,7 @@
   "item.gtceu.behavior.portable_scanner.mode.show_environmental_info": "Show environmental info",
   "item.gtceu.behavior.portable_scanner.mode.show_internal_info": "Show internal debugging info",
   "item.gtceu.behavior.portable_scanner.mode.show_machine_info": "Show machine info",
+  "item.gtceu.behavior.portable_scanner.mode.show_output_chain": "Show item/fluid output chain",
   "item.gtceu.behavior.portable_scanner.mode.show_recipe_info": "Show recipe info",
   "item.gtceu.behavior.portable_scanner.muffled": "Muffled.",
   "item.gtceu.behavior.portable_scanner.multiblock_energy_input": "Max Energy Income: %s EU/t Tier: %s",

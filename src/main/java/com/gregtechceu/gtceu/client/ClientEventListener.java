@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.client.renderer.AABBHighlightRenderer;
 import com.gregtechceu.gtceu.client.renderer.BlockHighlightRenderer;
+import com.gregtechceu.gtceu.client.renderer.OutputChainRenderer;
 import com.gregtechceu.gtceu.client.renderer.PatternPreviewRenderer;
 import com.gregtechceu.gtceu.client.renderer.cover.FacadeCoverRenderer;
 import com.gregtechceu.gtceu.client.util.TooltipHelper;
@@ -71,6 +72,7 @@ public class ClientEventListener {
             // render the highlight after block entities but before translucent blocks so it can be seen through
             // transparent blocks.
             AABBHighlightRenderer.INSTANCE.tick(poseStack, bufferSource, camera);
+            OutputChainRenderer.INSTANCE.draw(poseStack, bufferSource, camera);
         }
     }
 
@@ -163,6 +165,7 @@ public class ClientEventListener {
             TooltipHelper.onClientTick();
             EnvironmentalHazardClientHandler.INSTANCE.onClientTick();
             PatternPreviewRenderer.INSTANCE.clientTick();
+            OutputChainRenderer.INSTANCE.clientTick();
 
             GTValues.CLIENT_TIME++;
         }

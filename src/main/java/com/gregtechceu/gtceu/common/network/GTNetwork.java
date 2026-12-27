@@ -123,5 +123,6 @@ public class GTNetwork {
         register(SCPacketShareProspection.class, SCPacketShareProspection::new, null);
         register(SPacketStartProspectionShare.class, SPacketStartProspectionShare::new,
                 NetworkDirection.PLAY_TO_CLIENT);
+        register(SPacketShowOutputChain.class, SPacketShowOutputChain::new, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

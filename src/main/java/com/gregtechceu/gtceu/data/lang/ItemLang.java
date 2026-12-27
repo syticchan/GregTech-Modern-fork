@@ -196,6 +196,7 @@ public class ItemLang {
         provider.add("item.gtceu.behavior.portable_scanner.mode.show_recipe_info", "Show recipe info");
         provider.add("item.gtceu.behavior.portable_scanner.mode.show_environmental_info", "Show environmental info");
         provider.add("item.gtceu.behavior.portable_scanner.mode.show_internal_info", "Show internal debugging info");
+        provider.add("item.gtceu.behavior.portable_scanner.mode.show_output_chain", "Show item/fluid output chain");
 
         // Data Stick
         provider.add("item.gtceu.behavior.data_item.title", "§n%s Construction Data:");

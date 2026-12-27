@@ -21,6 +21,7 @@ import com.gregtechceu.gtceu.common.capability.EnvironmentalHazardSavedData;
 import com.gregtechceu.gtceu.common.capability.LocalizedHazardSavedData;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.network.GTNetwork;
+import com.gregtechceu.gtceu.common.network.packets.SPacketShowOutputChain;
 import com.gregtechceu.gtceu.common.network.packets.prospecting.SPacketProspectBedrockFluid;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
@@ -72,7 +73,8 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
         SHOW_ELECTRICAL_INFO("item.gtceu.behavior.portable_scanner.mode.show_electrical_info"),
         SHOW_RECIPE_INFO("item.gtceu.behavior.portable_scanner.mode.show_recipe_info"),
         SHOW_ENVIRONMENTAL_INFO("item.gtceu.behavior.portable_scanner.mode.show_environmental_info"),
-        SHOW_INTERNAL_JAVA_INFO("item.gtceu.behavior.portable_scanner.mode.show_internal_info");
+        SHOW_INTERNAL_JAVA_INFO("item.gtceu.behavior.portable_scanner.mode.show_internal_info"),
+        SHOW_OUTPUT_CHAIN("item.gtceu.behavior.portable_scanner.mode.show_output_chain");
 
         private final String langKey;
 
@@ -95,7 +97,8 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
         if (!level.isClientSide() && !level.isEmptyBlock(pos) && player != null) {
 
             List<Component> list = new ArrayList<>();
-            int energyCost = addScannerInfo(player, level, pos, getMode(stack), list);
+            var mode = getMode(stack);
+            int energyCost = addScannerInfo(player, level, pos, mode, list);
 
             if (player.isCreative()) {
                 energyCost = 0;
@@ -109,6 +112,12 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
             drainEnergy(stack, energyCost, false);
             for (var line : list) {
                 player.sendSystemMessage(line);
+            }
+
+            // output chain mode only tells the client where to start, the client does the tracing
+            if (mode == DisplayMode.SHOW_OUTPUT_CHAIN && player instanceof ServerPlayer serverPlayer) {
+                BlockPos start = MetaMachine.getMachine(level, pos) != null ? pos : null;
+                GTNetwork.sendToPlayer(serverPlayer, new SPacketShowOutputChain(start));
             }
 
             GTSoundEntries.PORTABLE_SCANNER.play(level, null, player.position(), 1.0f, 1.0f);
@@ -128,6 +137,10 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
                 var mode = getMode(heldItem);
                 player.sendSystemMessage(Component.translatable("item.gtceu.behavior.portable_scanner.mode.caption",
                         Component.translatable(mode.getLangKey())));
+                // a null start clears the output chain overlay
+                if (player instanceof ServerPlayer serverPlayer) {
+                    GTNetwork.sendToPlayer(serverPlayer, new SPacketShowOutputChain((BlockPos) null));
+                }
             }
             return InteractionResultHolder.success(heldItem);
         }
@@ -160,6 +173,11 @@ public class PortableScannerBehavior implements IInteractionItem, IAddInformatio
     public int addScannerInfo(Player player, Level level, BlockPos pos, DisplayMode mode, List<Component> list) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         int energyCost = 0;
+
+        if (mode == DisplayMode.SHOW_OUTPUT_CHAIN) {
+            if (blockEntity instanceof MetaMachine) energyCost += 500;
+            return energyCost;
+        }
 
         BlockState state = level.getBlockState(pos);
         Block block = state.getBlock();

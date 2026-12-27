@@ -73,11 +73,11 @@ public class AutoOutputTrait extends MachineTrait implements IRenderingTrait, II
     @SyncToClient
     @RerenderOnChanged
     protected boolean autoOutputFluids = false;
-    @Setter
     @SaveField
+    @SyncToClient
     protected boolean allowItemInputFromOutputSide = false;
-    @Setter
     @SaveField
+    @SyncToClient
     protected boolean allowFluidInputFromOutputSide = false;
 
     @Setter
@@ -226,6 +226,16 @@ public class AutoOutputTrait extends MachineTrait implements IRenderingTrait, II
             syncDataHolder.markClientSyncFieldDirty("itemOutputDirection");
             updateItemOutputSubscription();
         }
+    }
+
+    public void setAllowItemInputFromOutputSide(boolean allow) {
+        this.allowItemInputFromOutputSide = allow;
+        syncDataHolder.markClientSyncFieldDirty("allowItemInputFromOutputSide");
+    }
+
+    public void setAllowFluidInputFromOutputSide(boolean allow) {
+        this.allowFluidInputFromOutputSide = allow;
+        syncDataHolder.markClientSyncFieldDirty("allowFluidInputFromOutputSide");
     }
 
     private boolean shouldKeepItemSubscription() {
