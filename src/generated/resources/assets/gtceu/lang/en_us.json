@@ -1607,6 +1607,7 @@
   "item.gtceu.behavior.portable_scanner.multiblock_energy_output": "Max Energy Output: %s EU/t Tier: %s",
   "item.gtceu.behavior.portable_scanner.multiblock_maintenance": "Problems: %s",
   "item.gtceu.behavior.portable_scanner.multiblock_parallel": "Multi Processing: %s",
+  "item.gtceu.behavior.portable_scanner.output_chain_incomplete": "Output chain is too long or reaches unloaded chunks, only part of it is shown",
   "item.gtceu.behavior.portable_scanner.player_name": "§2Player Name: %s§r, §7Player Online: %s§r",
   "item.gtceu.behavior.portable_scanner.position": "----- X: %s Y: %s Z: %s D: %s -----",
   "item.gtceu.behavior.portable_scanner.state": "%s: %s",

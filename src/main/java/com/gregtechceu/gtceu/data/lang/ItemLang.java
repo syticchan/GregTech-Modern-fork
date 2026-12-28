@@ -187,6 +187,9 @@ public class ItemLang {
         provider.add("item.gtceu.behavior.portable_scanner.workable_progress", "Progress: %s s / %s s");
         provider.add("item.gtceu.behavior.portable_scanner.workable_stored_energy", "Stored Energy: %s EU / %s EU");
 
+        provider.add("item.gtceu.behavior.portable_scanner.output_chain_incomplete",
+                "Output chain is too long or reaches unloaded chunks, only part of it is shown");
+
         provider.add("item.gtceu.behavior.portable_scanner.mode.caption", "Display mode: %s");
         provider.add("item.gtceu.behavior.portable_scanner.mode.show_all_info",
                 "Show all info (excluding internal info)");
